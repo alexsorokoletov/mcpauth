@@ -52,6 +52,7 @@ export function isValidScopeString(
     "write",
     "offline_access",
     "claudeai",
+    "mcp",
   ]
 ): boolean {
   if (!scope || scope.trim().length === 0) return false;

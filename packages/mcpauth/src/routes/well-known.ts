@@ -29,7 +29,7 @@ export async function handleAuthorizationServerMetadata(
       "refresh_token",
       "client_credentials",
     ],
-    scopes_supported: ["openid", "profile", "email", "offline_access"],
+    scopes_supported: ["openid", "profile", "email", "offline_access", "mcp"],
     token_endpoint_auth_methods_supported: [
       "client_secret_basic",
       "client_secret_post",
@@ -66,7 +66,7 @@ export async function handleProtectedResourceMetadata(
   const configuration = {
     resource: resourceUrl,
     authorization_servers: [authServerUrl],
-    scopes_supported: ["openid", "profile", "email", "offline_access"],
+    scopes_supported: ["openid", "profile", "email", "offline_access", "mcp"],
     token_types_supported: ["urn:ietf:params:oauth:token-type:access_token"],
     introspection_endpoint_auth_methods_supported: [
       "client_secret_post",

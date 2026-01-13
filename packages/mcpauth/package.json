@@ -4,15 +4,16 @@
   "private": false,
   "author": "MCPAuth",
   "license": "ISC",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
   "bin": {
-    "mcpauth-migrate": "./dist/cli/migrate.js",
-    "mcpauth-generate": "./dist/cli/generate.js"
+    "mcpauth-migrate": "./dist/cjs/cli/migrate.js",
+    "mcpauth-generate": "./dist/cjs/cli/generate.js"
   },
   "scripts": {
-    "build": "rm -rf ./dist && npx tsc -b tsconfig.json --force && cp package.json dist/ && chmod +x dist/cli/migrate.js && chmod +x dist/cli/generate.js",
-    "dev": "npx tsc -w",
+    "build": "rm -rf ./dist && npx tsc -b tsconfig.cjs.json tsconfig.esm.json --force && cp package.json dist/ && chmod +x dist/cjs/cli/migrate.js && chmod +x dist/cjs/cli/generate.js",
+    "dev": "npx tsc -w -p tsconfig.cjs.json",
     "db:generate": "npx tsx src/cli/generate.ts",
     "prepack": "cp ../../README.md ./README.md",
     "publish": "npm publish --access public",
@@ -30,6 +31,26 @@
     "next": "^15.0.0",
     "pg": "*",
     "uuid": "*"
+  },
+  "peerDependenciesMeta": {
+    "@prisma/client": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
+    "uuid": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@mrleebo/prisma-ast": "^0.5.0",
@@ -57,73 +78,157 @@
   "exports": {
     ".": {
       "development": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
     },
     "./adapters/next": {
       "development": "./src/adapters/next/index.ts",
-      "types": "./dist/adapters/next/index.d.ts",
-      "default": "./dist/adapters/next/index.js"
+      "import": {
+        "types": "./dist/esm/adapters/next/index.d.ts",
+        "default": "./dist/esm/adapters/next/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/adapters/next/index.d.ts",
+        "default": "./dist/cjs/adapters/next/index.js"
+      }
     },
     "./adapters/express": {
       "development": "./src/adapters/express/index.ts",
-      "types": "./dist/adapters/express/index.d.ts",
-      "default": "./dist/adapters/express/index.js"
+      "import": {
+        "types": "./dist/esm/adapters/express/index.d.ts",
+        "default": "./dist/esm/adapters/express/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/adapters/express/index.d.ts",
+        "default": "./dist/cjs/adapters/express/index.js"
+      }
     },
     "./adapters/hono": {
       "development": "./src/adapters/hono/index.ts",
-      "types": "./dist/adapters/hono/index.d.ts",
-      "default": "./dist/adapters/hono/index.js"
+      "import": {
+        "types": "./dist/esm/adapters/hono/index.d.ts",
+        "default": "./dist/esm/adapters/hono/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/adapters/hono/index.d.ts",
+        "default": "./dist/cjs/adapters/hono/index.js"
+      }
     },
     "./stores/prisma": {
       "development": "./src/stores/prisma/index.ts",
-      "types": "./dist/stores/prisma/index.d.ts",
-      "default": "./dist/stores/prisma/index.js"
+      "import": {
+        "types": "./dist/esm/stores/prisma/index.d.ts",
+        "default": "./dist/esm/stores/prisma/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/stores/prisma/index.d.ts",
+        "default": "./dist/cjs/stores/prisma/index.js"
+      }
     },
     "./stores/drizzle": {
       "development": "./src/stores/drizzle/index.ts",
-      "types": "./dist/stores/drizzle/index.d.ts",
-      "default": "./dist/stores/drizzle/index.js"
+      "import": {
+        "types": "./dist/esm/stores/drizzle/index.d.ts",
+        "default": "./dist/esm/stores/drizzle/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/stores/drizzle/index.d.ts",
+        "default": "./dist/cjs/stores/drizzle/index.js"
+      }
     },
     "./stores/postgres": {
       "development": "./src/stores/postgres/index.ts",
-      "types": "./dist/stores/postgres/index.d.ts",
-      "default": "./dist/stores/postgres/index.js"
+      "import": {
+        "types": "./dist/esm/stores/postgres/index.d.ts",
+        "default": "./dist/esm/stores/postgres/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/stores/postgres/index.d.ts",
+        "default": "./dist/cjs/stores/postgres/index.js"
+      }
     },
     "./stores/mysql": {
       "development": "./src/stores/mysql/index.ts",
-      "types": "./dist/stores/mysql/index.d.ts",
-      "default": "./dist/stores/mysql/index.js"
+      "import": {
+        "types": "./dist/esm/stores/mysql/index.d.ts",
+        "default": "./dist/esm/stores/mysql/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/stores/mysql/index.d.ts",
+        "default": "./dist/cjs/stores/mysql/index.js"
+      }
     },
     "./stores/sqlite": {
       "development": "./src/stores/sqlite/index.ts",
-      "types": "./dist/stores/sqlite/index.d.ts",
-      "default": "./dist/stores/sqlite/index.js"
+      "import": {
+        "types": "./dist/esm/stores/sqlite/index.d.ts",
+        "default": "./dist/esm/stores/sqlite/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/stores/sqlite/index.d.ts",
+        "default": "./dist/cjs/stores/sqlite/index.js"
+      }
     },
     "./core": {
       "development": "./src/core/index.ts",
-      "types": "./dist/core/index.d.ts",
-      "default": "./dist/core/index.js"
+      "import": {
+        "types": "./dist/esm/core/index.d.ts",
+        "default": "./dist/esm/core/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/core/index.d.ts",
+        "default": "./dist/cjs/core/index.js"
+      }
     },
     "./lib": {
       "development": "./src/lib/index.ts",
-      "types": "./dist/lib/index.d.ts",
-      "default": "./dist/lib/index.js"
+      "import": {
+        "types": "./dist/esm/lib/index.d.ts",
+        "default": "./dist/esm/lib/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/lib/index.d.ts",
+        "default": "./dist/cjs/lib/index.js"
+      }
     },
     "./middleware": {
       "development": "./src/middleware/index.ts",
-      "types": "./dist/middleware/index.d.ts",
-      "default": "./dist/middleware/index.js"
+      "import": {
+        "types": "./dist/esm/middleware/index.d.ts",
+        "default": "./dist/esm/middleware/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/middleware/index.d.ts",
+        "default": "./dist/cjs/middleware/index.js"
+      }
     },
     "./routes": {
       "development": "./src/routes/index.ts",
-      "types": "./dist/routes/index.d.ts",
-      "default": "./dist/routes/index.js"
+      "import": {
+        "types": "./dist/esm/routes/index.d.ts",
+        "default": "./dist/esm/routes/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/routes/index.d.ts",
+        "default": "./dist/cjs/routes/index.js"
+      }
     },
     "./services": {
       "development": "./src/services/index.ts",
-      "types": "./dist/services/index.d.ts",
-      "default": "./dist/services/index.js"
+      "import": {
+        "types": "./dist/esm/services/index.d.ts",
+        "default": "./dist/esm/services/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/services/index.d.ts",
+        "default": "./dist/cjs/services/index.js"
+      }
     },
     "./package.json": "./package.json"
   },
